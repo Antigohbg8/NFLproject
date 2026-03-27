@@ -6,17 +6,17 @@ A full-stack NFL analytics platform combining a Flask web application with a mul
 
 ```
 NFLproject/
-├── app.py                             # Flask web app (WMA stat projections)
-├── templates/index.html               # Upload UI
-├── static/style.css                   # Styling
-├── training/
-│   ├── playerLearning.py              # Player-level fantasy projections (5 models + API)
-│   ├── TeamLearning.py                # Team-level game prediction with backtesting
-│   └── standardPrepModel.py           # Comprehensive ensemble/stacking model
-├── data/
-│   └── game_data.csv                  # 2023-2024 NFL game statistics
-├── requirements.txt
-└── PROJECT_WRITEUP.md                 # Detailed project documentation
+|-- app.py                             # Flask web app (WMA stat projections)
+|-- templates/index.html               # Upload UI
+|-- static/style.css                   # Styling
+|-- training/
+|   |-- playerLearning.py              # Player-level fantasy projections (5 models + API)
+|   |-- TeamLearning.py                # Team-level game prediction with backtesting
+|   |-- standardPrepModel.py           # Comprehensive ensemble/stacking model
+|-- data/
+|   |-- game_data.csv                  # 2023-2024 NFL game statistics
+|-- requirements.txt
+|-- PROJECT_WRITEUP.md                 # Detailed project documentation
 ```
 
 ## Components
@@ -35,20 +35,20 @@ The most comprehensive pipeline: RandomForest, GradientBoosting, XGBoost, LightG
 
 ## Tech Stack
 
-- **Python** / **Flask** — web framework
-- **TensorFlow/Keras** — deep neural networks (GPU-accelerated)
-- **XGBoost**, **LightGBM**, **CatBoost** — gradient boosting (GPU-accelerated)
-- **scikit-learn** — RandomForest, GradientBoosting, KNN, ensembles, GridSearchCV, StandardScaler
-- **NumPy** / **Pandas** — data processing
-- **SQLite** — offensive and defensive player stat storage
-- **RapidAPI** — live NFL player projections
-- **Matplotlib** — training curve visualization
+- **Python** / **Flask** -- web framework
+- **TensorFlow/Keras** -- deep neural networks (GPU-accelerated)
+- **XGBoost**, **LightGBM**, **CatBoost** -- gradient boosting (GPU-accelerated)
+- **scikit-learn** -- RandomForest, GradientBoosting, KNN, ensembles, GridSearchCV, StandardScaler
+- **NumPy** / **Pandas** -- data processing
+- **SQLite** -- offensive and defensive player stat storage
+- **RapidAPI** -- live NFL player projections
+- **Matplotlib** -- training curve visualization
 
 ## Data Sources
 
-- `game_data.csv` — per-team game stats (yards, TDs, turnovers, possession, efficiency metrics)
-- SQLite databases — individual player offensive/defensive stats (not included; generated from API)
-- RapidAPI (Tank01 NFL) — season-long player fantasy projections
+- `game_data.csv` -- per-team game stats (yards, TDs, turnovers, possession, efficiency metrics)
+- SQLite databases -- individual player offensive/defensive stats (not included; generated from API)
+- RapidAPI (Tank01 NFL) -- season-long player fantasy projections
 
 ## Setup
 

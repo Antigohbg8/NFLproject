@@ -2,7 +2,7 @@
 
 ## Overview
 
-A full-stack NFL analytics platform that predicts game outcomes and projects player fantasy performance across an entire 18-week NFL season. The system combines a Flask web application for quick stat projections with a GPU-accelerated machine learning backend that trains and evaluates **8+ models** — including gradient-boosted trees, deep neural networks, and meta-ensemble methods — against historical game data, individual player statistics, and live API projections.
+A full-stack NFL analytics platform that predicts game outcomes and projects player fantasy performance across an entire 18-week NFL season. The system combines a Flask web application for quick stat projections with a GPU-accelerated machine learning backend that trains and evaluates **8+ models** -- including gradient-boosted trees, deep neural networks, and meta-ensemble methods -- against historical game data, individual player statistics, and live API projections.
 
 Built for the 2024 NFL season using 2023-2024 game data.
 
@@ -10,51 +10,51 @@ Built for the 2024 NFL season using 2023-2024 game data.
 
 ## Problem Statement
 
-NFL game prediction is a high-dimensional problem: outcomes depend on team-level stats (yards, turnovers, efficiency), individual player performance, matchup-specific dynamics (home vs. away, offensive strengths vs. defensive weaknesses), and week-to-week variance. No single model captures all these signals well. This project attacks the problem from three angles — team-level classification, player-level regression, and ensemble consensus — to produce robust, multi-model predictions with confidence intervals.
+NFL game prediction is a high-dimensional problem: outcomes depend on team-level stats (yards, turnovers, efficiency), individual player performance, matchup-specific dynamics (home vs. away, offensive strengths vs. defensive weaknesses), and week-to-week variance. No single model captures all these signals well. This project attacks the problem from three angles -- team-level classification, player-level regression, and ensemble consensus -- to produce robust, multi-model predictions with confidence intervals.
 
 ---
 
 ## System Architecture
 
 ```
-┌────────────────────────────────────────────────────────────────────┐
-│                        Data Layer                                  │
-│  ┌──────────────┐  ┌─────────────────────┐  ┌──────────────────┐  │
-│  │ game_data.csv│  │ SQLite DBs          │  │ RapidAPI (Tank01)│  │
-│  │ (team stats) │  │ offensive_player_   │  │ NFL live stats & │  │
-│  │              │  │ stats.db            │  │ season projections│  │
-│  │              │  │ defensive_player_   │  │                  │  │
-│  │              │  │ stats.db            │  │                  │  │
-│  └──────┬───────┘  └────────┬────────────┘  └────────┬─────────┘  │
-└─────────┼──────────────────┼─────────────────────────┼────────────┘
-          │                  │                         │
-          ▼                  ▼                         ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                     Training Pipelines                             │
-│                                                                    │
-│  ┌─────────────────┐  ┌──────────────────┐  ┌──────────────────┐  │
-│  │ standardPrep    │  │ TeamLearning.py  │  │ playerLearning   │  │
-│  │ Model.py        │  │                  │  │ .py              │  │
-│  │                 │  │ XGBoost (GPU)    │  │                  │  │
-│  │ 7 models +      │  │ CatBoost (GPU)   │  │ 5 regressors +   │  │
-│  │ VotingClassifier│  │ Keras DNN        │  │ API blend        │  │
-│  │ StackingClf     │  │ Walk-forward     │  │ ThreadPool       │  │
-│  │ GridSearchCV    │  │ backtesting      │  │ async execution  │  │
-│  └────────┬────────┘  └────────┬─────────┘  └────────┬─────────┘  │
-│           │                    │                      │            │
-│           ▼                    ▼                      ▼            │
-│     predictions_week_    backtesting_results    all_weeks_         │
-│     {1..18}.csv          .csv                  predictions.csv    │
-└────────────────────────────────────────────────────────────────────┘
-          │
-          ▼
-┌────────────────────────────────────────────────────────────────────┐
-│                     Web Application                                │
-│  ┌──────────────────────────────────────────────────────────────┐  │
-│  │  Flask (port 5000)                                           │  │
-│  │  Manual stat entry → Weighted Moving Average → projections   │  │
-│  └──────────────────────────────────────────────────────────────┘  │
-└────────────────────────────────────────────────────────────────────┘
++--------------------------------------------------------------------+
+|                        Data Layer                                   |
+|  +--------------+  +---------------------+  +------------------+   |
+|  | game_data.csv|  | SQLite DBs          |  | RapidAPI (Tank01)|   |
+|  | (team stats) |  | offensive_player_   |  | NFL live stats & |   |
+|  |              |  | stats.db            |  | season projections|  |
+|  |              |  | defensive_player_   |  |                  |   |
+|  |              |  | stats.db            |  |                  |   |
+|  +------+-------+  +--------+-----------+   +--------+---------+  |
++---------+------------------+-------------------------+-------------+
+          |                  |                         |
+          v                  v                         v
++--------------------------------------------------------------------+
+|                     Training Pipelines                              |
+|                                                                     |
+|  +-----------------+  +------------------+  +------------------+    |
+|  | standardPrep    |  | TeamLearning.py  |  | playerLearning   |   |
+|  | Model.py        |  |                  |  | .py              |   |
+|  |                 |  | XGBoost (GPU)    |  |                  |   |
+|  | 7 models +      |  | CatBoost (GPU)   |  | 5 regressors +   |   |
+|  | VotingClassifier|  | Keras DNN        |  | API blend        |   |
+|  | StackingClf     |  | Walk-forward     |  | ThreadPool       |   |
+|  | GridSearchCV    |  | backtesting      |  | async execution  |   |
+|  +--------+--------+  +--------+---------+  +--------+---------+   |
+|           |                    |                      |             |
+|           v                    v                      v             |
+|     predictions_week_    backtesting_results    all_weeks_          |
+|     {1..18}.csv          .csv                  predictions.csv     |
++--------------------------------------------------------------------+
+          |
+          v
++--------------------------------------------------------------------+
+|                     Web Application                                 |
+|  +--------------------------------------------------------------+  |
+|  |  Flask (port 5000)                                            |  |
+|  |  Manual stat entry -> Weighted Moving Average -> projections  |  |
+|  +--------------------------------------------------------------+  |
++--------------------------------------------------------------------+
 ```
 
 ---
@@ -62,13 +62,13 @@ NFL game prediction is a high-dimensional problem: outcomes depend on team-level
 ## Technologies & Tools
 
 ### Languages
-- **Python 3** — all backend logic, training pipelines, and web server
+- **Python 3** -- all backend logic, training pipelines, and web server
 
 ### Machine Learning Frameworks
-- **TensorFlow / Keras** — deep neural networks with GPU acceleration, batch normalization, dropout, early stopping, and class-weight balancing
-- **XGBoost** — gradient-boosted trees with GPU acceleration (`tree_method='gpu_hist'`)
-- **LightGBM** — Microsoft's high-performance gradient boosting framework
-- **CatBoost** — Yandex's gradient boosting with native GPU support
+- **TensorFlow / Keras** -- deep neural networks with GPU acceleration, batch normalization, dropout, early stopping, and class-weight balancing
+- **XGBoost** -- gradient-boosted trees with GPU acceleration (`tree_method='gpu_hist'`)
+- **LightGBM** -- Microsoft's high-performance gradient boosting framework
+- **CatBoost** -- Yandex's gradient boosting with native GPU support
 
 ### scikit-learn
 - **Models:** RandomForestClassifier, RandomForestRegressor, GradientBoostingClassifier, GradientBoostingRegressor, KNeighborsRegressor, DecisionTreeRegressor, LinearRegression, LogisticRegression
@@ -78,31 +78,31 @@ NFL game prediction is a high-dimensional problem: outcomes depend on team-level
 - **Evaluation:** accuracy_score, f1_score, roc_auc_score, mean_squared_error, classification_report, confusion_matrix
 
 ### Data & Storage
-- **Pandas** — data loading, feature engineering, merge/join operations
-- **NumPy** — numerical computation, confidence interval calculation
-- **SQLite** — persistent storage for offensive and defensive player stats
-- **CSV** — game-level team statistics, prediction outputs
+- **Pandas** -- data loading, feature engineering, merge/join operations
+- **NumPy** -- numerical computation, confidence interval calculation
+- **SQLite** -- persistent storage for offensive and defensive player stats
+- **CSV** -- game-level team statistics, prediction outputs
 
 ### External APIs
-- **RapidAPI (Tank01 NFL)** — live NFL player projections, season-long fantasy point estimates, used to blend with model predictions 50/50
+- **RapidAPI (Tank01 NFL)** -- live NFL player projections, season-long fantasy point estimates, used to blend with model predictions 50/50
 
 ### Web Framework
-- **Flask** — web application with Jinja2 templating
-- **HTML5 / CSS3** — form-based UI with input validation
+- **Flask** -- web application with Jinja2 templating
+- **HTML5 / CSS3** -- form-based UI with input validation
 
 ### Infrastructure
-- **GPU acceleration** — TensorFlow, XGBoost, and CatBoost configured for CUDA GPU training
-- **Concurrent execution** — `asyncio` + `ThreadPoolExecutor` (100 workers) for parallel player predictions
-- **joblib** — model serialization for XGBoost and CatBoost
-- **matplotlib** — training loss/accuracy curve visualization
+- **GPU acceleration** -- TensorFlow, XGBoost, and CatBoost configured for CUDA GPU training
+- **Concurrent execution** -- `asyncio` + `ThreadPoolExecutor` (100 workers) for parallel player predictions
+- **joblib** -- model serialization for XGBoost and CatBoost
+- **matplotlib** -- training loss/accuracy curve visualization
 
 ---
 
-## Machine Learning Models — In Depth
+## Machine Learning Models - In Depth
 
 ### Pipeline 1: Comprehensive Ensemble (`standardPrepModel.py`)
 
-**Task:** Binary classification — predict whether the home team wins.
+**Task:** Binary classification -- predict whether the home team wins.
 
 **Data pipeline:**
 1. Load `game_data.csv` + SQLite offensive/defensive player stats
@@ -122,9 +122,9 @@ NFL game prediction is a high-dimensional problem: outcomes depend on team-level
 | XGBoost | 1000 estimators, GPU-accelerated (`gpu_hist`) |
 | LightGBM | Default config |
 | CatBoost | GPU-accelerated, 1000 iterations |
-| DNN | Dense(64→32→16→2) with BatchNormalization, Dropout(0.3), softmax output, Adam, early stopping, class-weight balancing |
+| DNN | Dense(64->32->16->2) with BatchNormalization, Dropout(0.3), softmax output, Adam, early stopping, class-weight balancing |
 | **VotingClassifier** | Soft voting across RF + GB + XGBoost + LightGBM + CatBoost |
-| **StackingClassifier** | RF + GB + XGBoost + LightGBM + CatBoost → LogisticRegression meta-learner |
+| **StackingClassifier** | RF + GB + XGBoost + LightGBM + CatBoost -> LogisticRegression meta-learner |
 
 **Prediction output:** For each of 18 weeks, generates per-game predictions from every model plus a consensus pick with confidence scores. Outputs to `predictions_week_{n}.csv`.
 
@@ -139,7 +139,7 @@ NFL game prediction is a high-dimensional problem: outcomes depend on team-level
 
 **Task:** Binary classification with walk-forward validation.
 
-**Key differentiator:** A **backtesting framework** that simulates real-world usage — for each week, the model trains only on data from prior weeks, then predicts the current week. This prevents data leakage and gives realistic accuracy estimates.
+**Key differentiator:** A **backtesting framework** that simulates real-world usage -- for each week, the model trains only on data from prior weeks, then predicts the current week. This prevents data leakage and gives realistic accuracy estimates.
 
 **Models:**
 
@@ -147,7 +147,7 @@ NFL game prediction is a high-dimensional problem: outcomes depend on team-level
 |-------|--------------|
 | XGBoost | 1000 estimators, max_depth=16, lr=0.01, GPU |
 | CatBoost | 1000 iterations, depth=16, lr=0.01, GPU |
-| DNN | Dense(256→128→64→32→1), Dropout(0.3), sigmoid output, Adam |
+| DNN | Dense(256->128->64->32->1), Dropout(0.3), sigmoid output, Adam |
 
 **Backtesting loop:**
 ```
@@ -162,15 +162,15 @@ For each week W (2 through 18):
 ```
 
 **Outputs:**
-- `backtesting_results.csv` — per-week accuracy/F1/AUC for each model
-- `plots/` — XGBoost loss curves, CatBoost loss curves, DNN loss/accuracy curves, feature importance charts
+- `backtesting_results.csv` -- per-week accuracy/F1/AUC for each model
+- `plots/` -- XGBoost loss curves, CatBoost loss curves, DNN loss/accuracy curves, feature importance charts
 - Per-week model checkpoints
 
 ---
 
 ### Pipeline 3: Player Fantasy Projections (`playerLearning.py`)
 
-**Task:** Regression — predict individual player fantasy points.
+**Task:** Regression -- predict individual player fantasy points.
 
 **Models:**
 
@@ -191,7 +191,7 @@ For each week W (2 through 18):
 
 **Player features:** encoded name, team, pass attempts, completions, yards, TDs, INTs, rush attempts, yards, TDs, receptions, receiving yards, TDs, targets, plus opponent defensive stats
 
-**Output:** `all_weeks_predictions.csv` — per-player, per-week projections with per-model predictions, consensus score, and confidence interval
+**Output:** `all_weeks_predictions.csv` -- per-player, per-week projections with per-model predictions, consensus score, and confidence interval
 
 ---
 
@@ -221,8 +221,8 @@ Users enter 7 stats (points scored, points allowed, turnovers, field goals, pass
 | home_win | Binary target variable |
 
 ### Player Stats (SQLite)
-- `offensive_player_stats.db` — per-player, per-game passing/rushing/receiving stats
-- `defensive_player_stats.db` — per-player, per-game tackles, sacks, interceptions, forced fumbles
+- `offensive_player_stats.db` -- per-player, per-game passing/rushing/receiving stats
+- `defensive_player_stats.db` -- per-player, per-game tackles, sacks, interceptions, forced fumbles
 
 ### Engineered Features
 - **Cumulative stats:** Season-to-date totals per team (e.g., `cum_pass_yards` through week N)
