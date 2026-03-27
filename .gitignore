@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+
+# Model artifacts
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pb
+*.tflite
+saved_model/
+
+# Training outputs
+predictions_week_*.csv
+all_weeks_predictions.csv
+backtesting_results.csv
+predictions.csv
+catboost_info/
+plots/
+LightGBM/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment and secrets
+.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
